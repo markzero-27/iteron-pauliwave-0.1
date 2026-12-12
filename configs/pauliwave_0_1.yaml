@@ -1,0 +1,47 @@
+model:
+  name: iteron-pauliwave-0.1
+  hidden_dim: 512
+  n_layers: 4
+  n_heads: 8
+  n_rbf: 16
+  n_dets: 16
+  max_z: 36
+  use_cusp: true
+
+universe:
+  mode: curriculum            # curriculum | full_universal | single_atom | diatomics
+  min_z: 1
+  max_z: 18                   # up to Argon in default curriculum (supports up to 36)
+  max_atoms: 3
+  max_electrons: 12
+  p_atom: 0.45
+  p_ion: 0.20
+  p_diatomic: 0.25
+  p_polyatomic: 0.10
+  curriculum_steps: 2000
+
+vmc:
+  pool_size: 10
+  systems_per_step: 2
+  steps_per_system: 8
+  n_walkers: 48
+  mcmc_steps_per_iter: 10
+  mcmc_burn_in: 30
+  step_size_init: 0.25
+  clip_el_width: 5.0
+  laplacian_mode: auto        # auto (exact <=10e, hutchinson >10e) | exact | hutchinson
+  hutchinson_probes: 6
+
+train:
+  device: auto
+  precision: fp32             # fp32 required for exact 2nd-order Laplacian d^2Psi/dr^2
+  total_steps: 5000
+  lr: 3.0e-4
+  min_lr: 5.0e-5
+  warmup_steps: 200
+  grad_clip: 1.0
+  log_every: 25
+  eval_every: 250
+  save_every: 250
+  seed: 42
+  output_dir: runs/pauliwave_17m
