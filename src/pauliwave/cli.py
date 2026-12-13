@@ -15,6 +15,19 @@ from pauliwave.model.wavefunction import UniversalPauliWaveNet
 from pauliwave.training.trainer import UniversalVMCTrainer
 
 
+def _load_model_weights(model: UniversalPauliWaveNet, ckpt_path: str, device: torch.device) -> None:
+    """Load weights from a local/HF ``model.safetensors`` or a legacy ``.pt`` checkpoint."""
+    path = Path(ckpt_path)
+    if path.suffix == ".safetensors":
+        from safetensors.torch import load_file
+
+        state_dict = load_file(str(path), device=str(device))
+    else:
+        ckpt = torch.load(path, map_location=device, weights_only=False)
+        state_dict = ckpt["model"] if isinstance(ckpt, dict) and "model" in ckpt else ckpt
+    model.load_state_dict(state_dict)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pauliwave", description="Iteron PauliWave 0.1 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -56,8 +69,7 @@ def main() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() and cfg.train.device == "auto" else "cpu")
     model = UniversalPauliWaveNet(cfg.model).to(device)
-    ckpt = torch.load(args.ckpt, map_location=device, weights_only=False)
-    model.load_state_dict(ckpt["model"])
+    _load_model_weights(model, args.ckpt, device)
     model.eval()
 
     if args.cmd == "eval":

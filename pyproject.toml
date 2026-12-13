@@ -8,10 +8,16 @@ version = "0.1.0"
 description = "Iteron PauliWave 0.1: Universal Infinite-Atom Quantum Neural Wavefunction (Zero-Dataset VMC + E(3)-Aware Bipartite Graph-Transformer + Analytic Kato Cusp)"
 requires-python = ">=3.10"
 dependencies = [
+    "torch>=2.0",
     "numpy>=1.24",
     "pillow>=10.0",
     "pyyaml>=6.0",
+    "matplotlib>=3.7",
+    "safetensors>=0.4",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
 
 [project.scripts]
 pauliwave = "pauliwave.cli:main"

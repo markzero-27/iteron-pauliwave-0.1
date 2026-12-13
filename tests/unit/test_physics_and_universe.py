@@ -10,7 +10,7 @@ from pauliwave.physics.periodic_table import ELEMENTS, ground_state_spin_counts
 def test_periodic_table_and_named_systems():
     assert len(ELEMENTS) == 36
     assert ground_state_spin_counts(6, [6]) == (4, 2)  # Carbon triplet: 2 unpaired
-    assert ground_state_spin_counts(7, [7]) == (4, 3)  # Nitrogen quartet: 3 unpaired
+    assert ground_state_spin_counts(7, [7]) == (5, 2)  # Nitrogen quartet: 3 unpaired (5 up, 2 down)
 
     he = make_named_system("He")
     assert he.n_up == 1 and he.n_down == 1 and he.n_elec == 2
