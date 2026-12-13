@@ -20,7 +20,7 @@ across an **infinite, zero-dataset procedural universe** of atoms, ions, diatomi
 - **Nuclear-Conditioned Dynamic Slater Head + Analytic Kato Cusp (`pauliwave.model.wavefunction`)**: Log-domain multi-determinant `slogdet` with Slater-rule orbital exponents and exact $e\text{-}e$ ($1/4, 1/2$) & $e\text{-}N$ ($-Z_I$) Kato cusp conditions.
 - **$Z$-Balanced Universal VMC (`pauliwave.training.trainer`)**: Thomas-Fermi energy scaling ($\sum_I Z_I^{2.4}$) so light atoms (H, He) and heavy atoms (Ne, Ar) share balanced gradients.
 
-## (Download & run locally)
+## Download & run locally
 
 ```bash
 git clone https://github.com/markzero-27/iteron-pauliwave-0.1.git
@@ -31,7 +31,9 @@ pip install -e .
 Weights are not stored in this repo (GitHub's 100 MB/file limit) — download
 the released checkpoint from the
 [Hugging Face model repo](https://huggingface.co/mark-0207/iteron-pauliwave-0.1)
-(`checkpoints/best.pt`), place it in this folder, then run:
+into `checkpoints/best.pt` (e.g. `hf download mark-0207/iteron-pauliwave-0.1 checkpoints/best.pt --local-dir .`
+or `wget -O checkpoints/best.pt https://huggingface.co/mark-0207/iteron-pauliwave-0.1/resolve/main/checkpoints/best.pt`
+after `mkdir -p checkpoints`), then run:
 
 ```bash
 pauliwave eval --ckpt checkpoints/best.pt --systems H He H2 LiH --walkers 32
